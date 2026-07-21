@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barceló - 2026</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter for UI, Playfair Display for romance, and Caveat for cute notes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(to bottom, #e0f2fe, #fef3c7, #fed7aa); /* Sky, Sand, Sun vibe */
+            min-height: 100vh;
+        }
+        .romantic-title {
+            font-family: 'Playfair Display', serif;
+        }
+        .cute-font {
+            font-family: 'Caveat', cursive;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(254, 243, 199, 0.5);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #fdba74;
+            border-radius: 3px;
+        }
+        /* Glassmorphism card */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+        /* Wave animation */
+        .wave {
+            background: url('https://cdn.jsdelivr.net/gh/front-end-secrets/waves@master/wave.png');
+            background-size: 1000px 100px;
+        }
+        @keyframes waveAnim {
+            0% { background-position-x: 0px; }
+            100% { background-position-x: 1000px; }
+        }
+        @keyframes waveAnimRev {
+            0% { background-position-x: 0px; }
+            100% { background-position-x: -1000px; }
+        }
+        .animate-wave-1 {
+            animation: waveAnim 20s linear infinite;
+        }
+        .animate-wave-2 {
+            animation: waveAnimRev 15s linear infinite;
+            opacity: 0.5;
+            bottom: 10px;
+        }
+    </style>
+</head>
+<body class="pb-24 text-slate-800">
+
+    <!-- Hero Header Beach Vibe -->
+    <header class="relative overflow-hidden pt-12 pb-20 text-center px-4">
+        <!-- Floating hearts/bubbles decoration -->
+        <div class="absolute inset-0 pointer-events-none overflow-hidden">
+            <span class="absolute top-10 left-[10%] text-amber-500 opacity-30 text-3xl animate-bounce" style="animation-duration: 4s;"><i class="fa-solid fa-sun"></i></span>
+            <span class="absolute top-32 right-[12%] text-rose-400 opacity-40 text-2xl animate-pulse" style="animation-duration: 3s;"><i class="fa-solid fa-heart"></i></span>
+            <span class="absolute top-48 left-[15%] text-sky-400 opacity-40 text-xl animate-bounce" style="animation-duration: 5s;"><i class="fa-solid fa-umbrella-beach"></i></span>
+            <span class="absolute top-12 right-[25%] text-orange-400 opacity-30 text-4xl animate-pulse" style="animation-duration: 6s;"><i class="fa-solid fa-cloud-sun"></i></span>
+        </div>
+
+        <div class="max-w-md mx-auto">
+            <span class="bg-amber-100 text-amber-800 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider shadow-sm border border-amber-200">
+                <i class="fa-solid fa-plane-departure mr-1"></i> Próximo Destino
+            </span>
+            <h1 class="romantic-title text-4xl md:text-5xl font-bold text-sky-950 mt-4 tracking-tight leading-tight">
+                Puerto Vallarta 2026
+            </h1>
+            <p class="text-rose-600 font-semibold tracking-wider text-sm mt-1 uppercase">
+                <i class="fa-solid fa-hotel mr-1"></i> Barceló Vallarta
+            </p>
+            <p class="cute-font text-2xl md:text-3xl text-amber-800 mt-2">
+                Eduardo & Diana ❤️
+            </p>
+        </div>
+    </header>
+
+    <!-- Main Mobile Content Area -->
+    <main class="max-w-md mx-auto px-4 space-y-6">
+
+        <!-- COUNTDOWN SECTION -->
+        <section class="glass-card rounded-3xl p-6 shadow-xl text-center border-t-4 border-t-amber-400 relative overflow-hidden">
+            <div class="absolute -right-4 -top-4 w-16 h-16 bg-amber-200 rounded-full opacity-30 blur-xl"></div>
+            <h2 class="text-sm font-bold uppercase tracking-widest text-slate-500 mb-4">
+                <i class="fa-regular fa-clock text-amber-500 mr-1"></i> Tiempo restante
+            </h2>
+            
+            <!-- Countdown grid -->
+            <div class="grid grid-cols-4 gap-2">
+                <!-- Days -->
+                <div class="bg-white/80 rounded-2xl p-3 shadow-inner border border-white">
+                    <span id="days" class="block text-3xl font-extrabold text-sky-950 tracking-tight">00</span>
+                    <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wide">Días</span>
+                </div>
+                <!-- Hours -->
+                <div class="bg-white/80 rounded-2xl p-3 shadow-inner border border-white">
+                    <span id="hours" class="block text-3xl font-extrabold text-sky-950 tracking-tight">00</span>
+                    <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wide">Horas</span>
+                </div>
+                <!-- Minutes -->
+                <div class="bg-white/80 rounded-2xl p-3 shadow-inner border border-white">
+                    <span id="minutes" class="block text-3xl font-extrabold text-sky-950 tracking-tight">00</span>
+                    <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wide">Min</span>
+                </div>
+                <!-- Seconds -->
+                <div class="bg-white/80 rounded-2xl p-3 shadow-inner border border-white relative overflow-hidden">
+                    <span id="seconds" class="block text-3xl font-extrabold text-rose-500 tracking-tight">00</span>
+                    <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wide">Seg</span>
+                </div>
+            </div>
+
+            <!-- Target Date Banner -->
+            <div class="mt-4 pt-4 border-t border-slate-100/50 flex items-center justify-center gap-2 text-xs text-slate-500">
+                <span class="bg-rose-50 text-rose-600 px-2.5 py-1 rounded-full font-semibold border border-rose-100">
+                    <i class="fa-regular fa-calendar-days mr-1"></i>Viernes 31 / Julio / 6:00 AM
+                </span>
+            </div>
+        </section>
+
+        <!-- PHOTO CAROUSEL SECTION -->
+        <section class="glass-card rounded-3xl p-5 shadow-xl">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="font-bold text-sky-950 flex items-center gap-2">
+                    <i class="fa-regular fa-images text-rose-500"></i> Recuerdos y Fotos
+                </h3>
+                <span class="text-xs bg-slate-200/50 text-slate-600 px-2 py-0.5 rounded-full font-medium" id="carousel-indicator">
+                    1/4
+                </span>
+            </div>
+
+            <!-- Carousel container -->
+            <div class="relative overflow-hidden rounded-2xl bg-slate-100 border border-white aspect-[4/3] group shadow-inner">
+                <div id="carousel-slides" class="flex h-full transition-transform duration-500 ease-out">
+                    <!-- Slide 1 (Placeholder) -->
+                    <div class="w-full h-full flex-shrink-0 relative">
+                        <img src="./assets/images/sunset.jpg" alt="Atardecer" srcset="">
+                    </div>
+
+                    <!-- Slide 2 (Placeholder) -->
+                    <div class="w-full h-full flex-shrink-0 relative">
+                        <img src="./assets/images/couple.jpg" alt="Pareja" srcset="">
+                    </div>
+
+                    <!-- Slide 3 (Placeholder) -->
+                    <div class="w-full h-full flex-shrink-0 relative">
+                        <img src="./assets/images/beach.jpg" alt="Playa" srcset="">
+                    </div>
+
+                    <!-- Slide 4 (Placeholder) -->
+                    <div class="w-full h-full flex-shrink-0 relative">
+                        <img src="./assets/images/food.jpg" alt="Pareja" srcset="">
+                    </div>
+                </div>
+
+                <!-- Navigation Controls -->
+                <button onclick="prevSlide()" class="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/40 hover:bg-white/60 text-slate-800 flex items-center justify-center transition backdrop-blur-sm shadow-sm active:scale-95" aria-label="Anterior">
+                    <i class="fa-solid fa-chevron-left text-xs"></i>
+                </button>
+                <button onclick="nextSlide()" class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/40 hover:bg-white/60 text-slate-800 flex items-center justify-center transition backdrop-blur-sm shadow-sm active:scale-95" aria-label="Siguiente">
+                    <i class="fa-solid fa-chevron-right text-xs"></i>
+                </button>
+
+                <!-- Instruction overlay (disappears on swipe/click) -->
+                <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/50 to-transparent p-2 text-center pointer-events-none">
+                    <p class="text-[10px] text-white/90"><i class="fa-solid fa-arrows-left-right mr-1"></i> Desliza para ver más</p>
+                </div>
+            </div>
+            
+        </section>
+
+        <!-- GOOGLE MAPS SECTION with interactive inputs -->
+        <section class="glass-card rounded-3xl p-5 shadow-xl space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="font-bold text-sky-950 flex items-center gap-2">
+                    <i class="fa-solid fa-map-location-dot text-emerald-500"></i> Ubicación del Barceló
+                </h3>
+                <button onclick="toggleMapSettings()" class="text-xs text-sky-600 hover:text-sky-800 font-semibold flex items-center gap-1 active:scale-95 transition">
+                </button>
+            </div>
+
+            <!-- Dynamic Map Box -->
+            <div class="relative overflow-hidden rounded-2xl bg-emerald-50 border border-white aspect-[4/3] shadow-inner" id="map-container">
+                <!-- Fallback/Default Barceló map embed -->
+                <iframe 
+                    id="map-iframe"
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3736.3646949981494!2d-105.29314152498732!3d20.53225400464702!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x842145454a68ce77%3A0xee620ce3b7437166!2sBarcel%C3%B3%20Puerto%20Vallarta%20-%20All%20Inclusive!5e0!3m2!1ses-419!2smx!4v1784603855880!5m2!1ses-419!2smx" 
+                    class="w-full h-full border-0 absolute inset-0" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+
+        </section>
+
+    </main>
+    <!-- JavaScript logic -->
+    <script>
+        // COUNTDOWN TO JULY 31, 4:00 AM (2026)
+        // Target date: July 31, 2026, 04:00:00 UTC-6 (which matches America/Mexico_City standard)
+        // Let's parse this reliably in JS
+        const TARGET_DATE = new Date('2026-07-31T06:00:00');
+
+        function updateCountdown() {
+            const now = new Date();
+            const difference = TARGET_DATE - now;
+
+            if (difference <= 0) {
+                document.getElementById('days').textContent = "00";
+                document.getElementById('hours').textContent = "00";
+                document.getElementById('minutes').textContent = "00";
+                document.getElementById('seconds').textContent = "00";
+                return;
+            }
+
+            const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+            document.getElementById('days').textContent = days.toString().padStart(2, '0');
+            document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+        }
+
+        // Run countdown update immediately and then every second
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // PHOTO CAROUSEL LOGIC
+        let currentSlide = 0;
+        const totalSlides = 4;
+        const slidesContainer = document.getElementById('carousel-slides');
+        const carouselIndicator = document.getElementById('carousel-indicator');
+
+        function updateCarousel() {
+            slidesContainer.style.transform = `translateX(-${currentSlide * 100}%)`;
+            carouselIndicator.textContent = `${currentSlide + 1}/${totalSlides}`;
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            updateCarousel();
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            updateCarousel();
+        }
+
+        // Swipe support for touch devices
+        let startX = 0;
+        let endX = 0;
+        const carouselEl = document.getElementById('carousel-slides').parentElement;
+
+        carouselEl.addEventListener('touchstart', (e) => {
+            startX = e.touches[0].clientX;
+        }, { passive: true });
+
+        carouselEl.addEventListener('touchend', (e) => {
+            endX = e.changedTouches[0].clientX;
+            const threshold = 50; // minimum distance to trigger slide
+            if (startX - endX > threshold) {
+                nextSlide(); // Swipe left -> next slide
+            } else if (endX - startX > threshold) {
+                prevSlide(); // Swipe right -> prev slide
+            }
+        }, { passive: true });
+
+    </script>
+</body>
+</html>
